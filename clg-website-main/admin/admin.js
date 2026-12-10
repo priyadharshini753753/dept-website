@@ -1,4 +1,4 @@
-const API = "http://localhost:5000";
+const API = "https://mi-club-backend-9poz.onrender.com";
 
 let token = localStorage.getItem("miAdminToken");
 let section = "dashboard";
@@ -890,12 +890,12 @@ async function events() {
                   Edit
                 </button>
 
-                <button
-                  class="btn del"
-                  onclick="del('events', ${r.id})"
-                >
-                  Delete
-                </button>
+                  <button
+                    class="btn del"
+                    onclick="del('events', '${r.id}')"
+                   >
+                    Delete
+                  </button>
 
               </div>
 

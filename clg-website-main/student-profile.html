@@ -53,7 +53,10 @@
     </div>
     <script>
       const t = new URLSearchParams(location.search).get("token");
-      fetch("http://localhost:5000/api/student/" + encodeURIComponent(t || ""))
+      fetch(
+        "https://mi-club-backend-9poz.onrender.com/api/student/" +
+          encodeURIComponent(t || ""),
+      )
         .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
         .then((x) => {
           if (!x.ok) throw Error();
@@ -62,7 +65,7 @@
             '<div class="student"><b>' +
             esc(s.name) +
             "</b><br>Register Number: " +
-            esc(s.register_number) +
+            esc(s.registerNumber) +
             "<br>Batch: " +
             esc(s.batch) +
             " · Domain: " +
@@ -81,13 +84,13 @@
                   "<tr><td>" +
                   esc(new Date(e.event_date).toLocaleDateString("en-GB")) +
                   "</td><td>" +
-                  esc(e.participant_event) +
+                  esc(e.event_name) +
                   "</td><td>" +
                   esc(e.event_type) +
                   "</td><td>" +
                   esc(e.venue) +
                   "</td><td>" +
-                  esc(e.status) +
+                  esc(e.participation_status) +
                   "</td></tr>",
               )
               .join("") +
